@@ -16,13 +16,11 @@ export default class View {
     this.btnWithOffer = document.getElementById("btnWithOffer");
     this.btnWithoutOffer = document.getElementById("btnWithoutOffer");
     this.userName = document.getElementById("user");
-    this.details = document.getElementById("detailsButton");
     this.flashNews = new FlashNews("flashNews"); //Komponenta pro zobrazování flash zpráv
     this.tableVhcDetails = new TableVhcDetails("vhcDetails"); //Komponenta pro zobrazení detailů o VHC - Tabulka
     this.ChartVhcDaily = new ChartVhcDaily("vhcChart"); //Komponenta pro zobrazení grafu VHC - Chart
     this.disableButtons(true); //vypnutí tlačítek
     this.disableUserLink(true); //vypnutí odkazu user
-    this.disableDetails(true); //vypnutí zobrazení detailů
     this.vhcData = {}; //Objekt pro ukládání dat localStorage
     this.selectUser(); //Metoda pro výběr uživatele po kliknutí na odkaz user
   }
@@ -53,10 +51,6 @@ export default class View {
   disableUserLink(state) {
     this.userName.style.pointerEvents = state ? "none" : "auto";
     this.userName.style.opacity = state ? "0.5" : "1"; // Vizuální zeslabení odkazu
-  }
-
-  disableDetails(state) {
-    this.details.disabled = state;
   }
 
   // Metoda pro nastavení události tlačítka pro odeslání VHC s nabídkou
@@ -121,7 +115,6 @@ export default class View {
       // Graf s denními statistikami podle uživatelů
       this.ChartVhcDaily.setData(data.VHCDailyStatsByUser);
       this.ChartVhcDaily.render();
-      this.disableDetails(false);
       // Zobrazení informací o progresu do #vhcChartInfo
       const info = document.getElementById("vhcChartInfo"); // Získání elementu pro zobrazení informací o progresu
       info.classList.remove("text-success", "text-danger", "text-muted"); // Odstranění předchozích tříd pro barvu textu
@@ -148,8 +141,6 @@ export default class View {
         info.innerText = "Cíl pro tento měsíc není nastaven."; // Zobrazení výchozí zprávy
         info.classList.add("text-muted"); // Nastavení neutrální barvy textu
       }
-    } else {
-      this.disableDetails(true);
     }
   }
 

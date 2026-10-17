@@ -1,5 +1,6 @@
 import Model from "./models/Model.js"; // Import třídy Model - zpracování dat
 import View from "./view.js"; // Import třídy View - zobrazování dat
+import { requireLogin } from "./auth.js";
 
 // Třída Controller - řídí komunikaci mezi modelem a view
 export default class Controller {
@@ -33,5 +34,7 @@ export default class Controller {
     }
 }
 
-const app = new Controller(new View(), new Model());
-app.startRender();
+requireLogin(() => {
+    const app = new Controller(new View(), new Model());
+    app.startRender();
+});

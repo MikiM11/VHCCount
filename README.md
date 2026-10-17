@@ -15,6 +15,7 @@ Umožňuje zaznamenat, zda byla kontrola s nabídkou nebo bez ní, a porovnávat
 - Výpočet rozdílu oproti plánu a predikce vývoje
 - Výstup: „jste pod/nad plánem“, „zbývá XX VHC“ atd.
 - Ukládání jména uživatele do localStorage
+- Přihlášení do aplikace přes API před zpřístupněním VHCCountu
 
 ---
 
@@ -30,15 +31,27 @@ Umožňuje zaznamenat, zda byla kontrola s nabídkou nebo bez ní, a porovnávat
 
 ## 🚀 Spuštění aplikace
 
-Frontend aplikace je statický (HTML, CSS, JS), ale **komunikuje s externím backendem přes Google Apps Script**, který pracuje s Google Sheets jako úložištěm.
+Frontend aplikace je statický (HTML, CSS, JS), ale komunikuje s Google Apps Script
+a s přihlašovacím API. Pro lokální spuštění použij Vite, který zároveň předává
+požadavky na `/rpc` přihlašovacímu API:
 
-Z důvodu CORS omezení **je nutné aplikaci spouštět přes lokální server**, například:
+```sh
+npm install
+npm run dev
+```
 
-- Live Server ve Visual Studio Code
-- [CivetWeb](https://github.com/civetweb/civetweb)
-- Python: `python3 -m http.server`
+Otevři `http://localhost:5173`. Proxy `/rpc` míří na
+`https://fordmaier-prod.fordmaier.cz`, stejně jako v projektu CarLog.
 
-Po spuštění otevři `http://localhost:PORT` ve webovém prohlížeči.
+## 🔐 Přihlášení do aplikace
+
+Při otevření aplikace se zobrazí přihlášení přes `edms.login`. Session se ukládá
+pouze do `sessionStorage` a při obnovení stránky se ověřuje přes
+`edms.load_session`. Přihlášení slouží pouze jako vstup do aplikace; nemění
+zpracování ani ukládání VHC dat přes Google Apps Script.
+
+Vite proxy `/rpc` slouží pro lokální vývoj. Produkční server musí zpřístupnit
+stejný endpoint přes bezpečné proxy připojení (HTTPS).
 
 ---
 

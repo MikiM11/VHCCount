@@ -4,3 +4,7 @@
 # VS Code pracovní soubory
 .vscode/
 *.code-workspace
+
+# Závislosti a výstup sestavení
+node_modules/
+dist/
